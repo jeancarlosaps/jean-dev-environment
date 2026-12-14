@@ -101,6 +101,7 @@ AGENTS.md (raiz do projeto)  ──────────┐
 | Ferramenta | O que recebe | Como lê as regras |
 |---|---|---|
 | Agentes que leem `AGENTS.md` | `AGENTS.md` na raiz (symlink) | Diretamente |
+| Codex | `~/.codex/AGENTS.md` pelo `init` | Carrega as regras compartilhadas em novas sessões, inclusive em outros projetos. As instruções locais do projeto têm prioridade em caso de conflito. |
 | Claude Code | `~/.claude/CLAUDE.md` (link da máquina, criado pelo `init`) e `.claude/` no projeto | Os dois `CLAUDE.md` importam `@~/Developer/dev-env/ai/shared/AGENTS.md`; o da máquina vale em qualquer repositório |
 | Cursor | `.cursor/` no projeto | `.cursor/rules/core.mdc` (`alwaysApply: true`) manda seguir o mesmo arquivo |
 
@@ -165,7 +166,7 @@ O `init` é idempotente e faz:
 5. avisa se um `core.excludesfile` legado anula esse ignore;
 6. adiciona `dev-env/bin` ao `PATH` (bloco delimitado no `~/.zshrc`);
 7. aponta o `core.hooksPath` global para `git/hooks` (AI Guard);
-8. cria os links da máquina declarados em `machine:` no manifesto (hoje `~/.claude/CLAUDE.md` e `~/.claude/skills/pre-pr-audit`), sem substituir arquivo seu, e remove links gerenciados que saíram do manifesto;
+8. cria os links da máquina declarados em `machine:` no manifesto (hoje `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` e `~/.claude/skills/pre-pr-audit`), sem substituir arquivo seu, e remove links gerenciados que saíram do manifesto;
 9. autoriza este repositório a versionar os próprios artefatos de IA.
 
 Abra um novo shell e o comando `dev-env` fica disponível de qualquer lugar.
@@ -287,6 +288,9 @@ profiles:
 
 machine:                        # aplicado pelo `dev-env init`, uma vez por máquina
   links:
+    - source: ai/shared/AGENTS.md
+      target: .codex/AGENTS.md
+      conflict: skip
     - source: ai/shared/.claude/CLAUDE.md
       target: .claude/CLAUDE.md # relativo ao $HOME
       conflict: skip            # arquivo seu nunca é substituído

@@ -49,6 +49,9 @@ profiles:
 # (conflict: skip); doctor reports it.
 machine:
   links:
+    - source: ai/shared/AGENTS.md
+      target: .codex/AGENTS.md
+      conflict: skip
     - source: ai/shared/.claude/CLAUDE.md
       target: .claude/CLAUDE.md
       conflict: skip
