@@ -2191,3 +2191,84 @@ tratava publicação do código como prontidão do PR.
 
 - `ai/shared/docs/pull-request-reviews.md`
 - `ai/shared/AGENTS.md` (Pull Requests; estado da execução)
+
+# Gate de publicação: metadados do PR conferidos antes e depois
+
+## Confidence
+
+🟡 **Validado em laboratório / POC**
+
+- Observado numa entrega real com vários repositórios: os metadados
+  publicados estavam errados e só a revisão manual do desenvolvedor os
+  encontrou. Foram corrigidos e conferidos no GitHub depois.
+- Regra consolidada em `ai/shared/docs/pull-request-reviews.md`, seção
+  *Gate de publicação*.
+
+## Contexto
+
+Uma funcionalidade foi entregue em três PRs, em três repositórios.
+Código, testes e CI estavam corretos. Os metadados, não.
+
+## Investigação
+
+| Observação | Evidência |
+|---|---|
+| Campo de vínculo do template apontando para outro card | O rótulo do campo falava em "ticket de aprovação" e foi lido ao pé da letra: foi preenchido com um card vizinho, com "aprovação pendente" |
+| Afirmação sem fonte publicada | Aprovação pendente e dependência citadas sem registro no rastreador |
+| Títulos diferentes para a mesma entrega | Cada PR descrevia o ajuste do seu módulo no título |
+| Regra do template ignorada | Mais de uma opção marcada onde a convenção pede uma |
+| Nota de aprovações desatualizada | O texto dizia que todas as aprovações eram anteriores a uma composição, e uma não era |
+| Conferência remota ausente | O sucesso era reportado pelo retorno do `gh pr edit`, sem reler o PR |
+
+## Causa raiz
+
+Não havia um gate de publicação. O checklist cobria branch, base e
+evidências, mas não o card dono, a coerência entre os PRs de uma mesma
+entrega, as afirmações sem fonte nem a releitura do que ficou
+publicado.
+
+## Hipóteses descartadas
+
+- **Falha da ferramenta de edição:** o `gh` gravou exatamente o texto
+  enviado. O erro estava no conteúdo, não na escrita.
+- **Template ambíguo como causa suficiente:** o rótulo induz ao erro,
+  mas a regra de preenchimento já existia. Faltava conferi-la no
+  momento da publicação.
+
+## Solução adotada
+
+- Gate obrigatório antes de abrir ou atualizar o PR, com 15 itens e
+  bloqueio quando algum falha.
+- Gate depois da publicação: reconsultar o PR no GitHub, conferir
+  título, descrição, links, base, HEAD e escopo e a rastreabilidade
+  com o card, e corrigir antes de reportar sucesso.
+- O gate não substitui build, testes, CI, auditoria, review nem
+  autorização de merge.
+
+## Lições aprendidas
+
+1. Rótulo de campo não define o conteúdo. O campo de vínculo leva o
+   card tratado pelo PR.
+2. A mesma entrega em vários repositórios tem um título funcional só;
+   o detalhe de cada módulo vai no corpo.
+3. Aprovação, dependência e impedimento só entram no PR com fonte
+   verificável.
+4. O retorno do comando de escrita não prova o conteúdo publicado:
+   reler o PR.
+5. Erro básico de metadados é responsabilidade de quem publica, não
+   da revisão do desenvolvedor.
+6. Uma dedução, por mais consistente que seja (por exemplo, "a
+   inicialização nunca rodou" a partir de uma configuração ausente),
+   entra no PR como inferência, junto das alternativas compatíveis.
+
+## Recomendações futuras
+
+- Avaliar se a auditoria pré-PR pode conferir automaticamente alguns
+  itens (placeholder, quantidade de opções marcadas, card no título ×
+  branch).
+
+## Referências
+
+- `ai/shared/docs/pull-request-reviews.md` (seção 6, *Gate de
+  publicação*)
+- [Governança de review: push não encerra o PR](#governança-de-review-push-não-encerra-o-pr)

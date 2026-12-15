@@ -1,11 +1,13 @@
-# Política de tratamento de reviews em Pull Requests
+# Política de publicação e reviews em Pull Requests
 
 Documento proprietário desta política. As regras em
 `ai/shared/AGENTS.md` referenciam este arquivo; adapters (`.cursor`,
 `.claude`) não devem duplicar o texto.
 
-Aplica-se a PRs sob nossa responsabilidade, com Cursor, Claude Code,
-ambos, ou fluxo Git manual.
+Aplica-se a PRs sob nossa responsabilidade, com qualquer agente ou
+ferramenta, atual ou futura, e também ao fluxo Git manual. Cobre a
+publicação do PR (seção 6, *Gate de publicação*) e o tratamento do
+feedback depois dela (seções 1 a 5).
 
 ## 1. Distinções obrigatórias
 
@@ -120,6 +122,53 @@ Não criar worktree só para responder comentários. Política completa:
 Merge, auto-merge, force push e bypass de proteção continuam exigindo
 autorização explícita (`AGENTS.md`, "Ações que exigem autorização
 explícita").
+
+## 6. Gate de publicação
+
+Vale antes de **abrir** e antes de **atualizar** um PR (push novo,
+edição de título ou de descrição). Qualquer item não atendido bloqueia
+a publicação até ser corrigido. Item que não se aplica é dito, com o
+motivo; nunca é dado como atendido em silêncio.
+
+### Antes de publicar
+
+| Item | O que conferir |
+|---|---|
+| Card | O PR pertence ao card efetivamente desenvolvido, não a um card vizinho, pai ou de outra equipe |
+| Rastreador | Responsável e status do card coerentes com o trabalho; reatribuição automática desfeita quando não for do desenvolvedor |
+| Branch | Nome da branch e identificador da tarefa batem com o card |
+| Título | Segue a convenção real do projeto. Na mesma entrega em vários repositórios, os títulos são funcionalmente idênticos |
+| Corpo | Descreve o que cada módulo muda. As particularidades vão no corpo, não no título |
+| Template | O template oficial do repositório está preenchido por inteiro, sem placeholder e respeitando as regras de cada campo. Quando o template ou a convenção pede um único tipo de mudança, só uma opção fica marcada |
+| Campo de vínculo | O campo do template que pede o link do card ou ticket aponta para o próprio card tratado pelo PR, mesmo quando o rótulo fala em aprovação. Não procurar outro card para preenchê-lo nem declarar aprovação pendente sem fonte |
+| Base | Branch de destino confirmada pela regra do repositório, não pela do repositório anterior |
+| Escopo | O diff real (`gh pr diff --name-only` ou `git diff --stat <base>...HEAD`) contém só o escopo da tarefa |
+| Afirmações | Dependências, aprovações e impedimentos citados existem e são verificáveis (PR, contrato, card, review) |
+| Aprovações | Aprovação existente é diferente de aprovação no HEAD atual. Citar o commit de cada aprovação e não apresentar como aprovado um HEAD que não recebeu aprovação |
+| Precisão | Fato, hipótese, inferência e decisão aparecem separados (`AGENTS.md`, *Fato, hipótese, inferência, decisão*). Dedução não é escrita como fato comprovado |
+| Commits | Seguem a governança do hub: convenção do projeto, sem trailer de coautoria, sem menção a ferramenta, identidade e assinatura preservadas |
+| Evidências | Só testes e validações executados, com o comando ou o resultado. O que não foi validado é dito como não validado |
+| Presunção | Nenhum card, vínculo, aprovação, impedimento ou referência inferido por aproximação |
+
+### Depois de publicar
+
+1. Reconsultar o PR no GitHub (`gh pr view <n> -R owner/repository
+   --json title,body,baseRefName,headRefName,headRefOid,files`). O
+   retorno do comando de escrita não basta.
+2. Conferir no que ficou publicado: título, descrição, links, base,
+   HEAD e escopo.
+3. Confirmar a rastreabilidade com o rastreador: o card citado no PR é
+   o card que referencia o PR.
+4. Corrigir qualquer divergência e reconsultar antes de reportar
+   sucesso.
+
+Essa conferência é do agente ou de quem publica. Não depende da
+revisão do desenvolvedor para pegar erro básico.
+
+### O que o gate não substitui
+
+Passar no gate não substitui build, lint, testes, CI, a auditoria
+pré-PR, code review nem a autorização de merge (seção 5).
 
 ## Referências
 

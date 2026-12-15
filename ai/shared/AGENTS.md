@@ -501,9 +501,11 @@ explícita e causa comprovada.
 
 ## Pull Requests
 
-Política completa de feedback (comentários, reviews, threads inline,
-resposta, resolução e reconciliação):
-`ai/shared/docs/pull-request-reviews.md`.
+Política completa de publicação e feedback: gate obrigatório antes e
+depois de abrir ou atualizar o PR; comentários, reviews, threads inline,
+resposta, resolução e reconciliação. Está em
+`ai/shared/docs/pull-request-reviews.md`. Inconsistência no gate
+bloqueia a publicação.
 
 - Descobrir e respeitar a convenção do projeto (título, idioma,
   estrutura).
