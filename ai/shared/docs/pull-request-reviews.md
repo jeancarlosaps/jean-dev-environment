@@ -144,6 +144,8 @@ motivo; nunca é dado como atendido em silêncio.
 | Base | Branch de destino confirmada pela regra do repositório, não pela do repositório anterior |
 | Escopo | O diff real (`gh pr diff --name-only` ou `git diff --stat <base>...HEAD`) contém só o escopo da tarefa |
 | Afirmações | Dependências, aprovações e impedimentos citados existem e são verificáveis (PR, contrato, card, review) |
+| Aprovações | Aprovação existente é diferente de aprovação no HEAD atual. Citar o commit de cada aprovação e não apresentar como aprovado um HEAD que não recebeu aprovação |
+| Precisão | Fato, hipótese, inferência e decisão aparecem separados (`AGENTS.md`, *Fato, hipótese, inferência, decisão*). Dedução não é escrita como fato comprovado |
 | Commits | Seguem a governança do hub: convenção do projeto, sem trailer de coautoria, sem menção a ferramenta, identidade e assinatura preservadas |
 | Evidências | Só testes e validações executados, com o comando ou o resultado. O que não foi validado é dito como não validado |
 | Presunção | Nenhum card, vínculo, aprovação, impedimento ou referência inferido por aproximação |

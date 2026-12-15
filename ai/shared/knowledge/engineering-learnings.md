@@ -2237,7 +2237,7 @@ publicado.
 
 ## Solução adotada
 
-- Gate obrigatório antes de abrir ou atualizar o PR, com 13 itens e
+- Gate obrigatório antes de abrir ou atualizar o PR, com 15 itens e
   bloqueio quando algum falha.
 - Gate depois da publicação: reconsultar o PR no GitHub, conferir
   título, descrição, links, base, HEAD e escopo e a rastreabilidade
@@ -2257,6 +2257,9 @@ publicado.
    reler o PR.
 5. Erro básico de metadados é responsabilidade de quem publica, não
    da revisão do desenvolvedor.
+6. Uma dedução, por mais consistente que seja (por exemplo, "a
+   inicialização nunca rodou" a partir de uma configuração ausente),
+   entra no PR como inferência, junto das alternativas compatíveis.
 
 ## Recomendações futuras
 
