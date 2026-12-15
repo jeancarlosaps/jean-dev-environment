@@ -14,4 +14,7 @@ feedback (consultar → responder → resolver → reconsultar) em
 `~/Developer/dev-env/ai/shared/docs/pull-request-reviews.md` são
 obrigatórios; o ciclo, antes de `READY`. Em caso de conflito com instruções do
 repositório, as regras de "nunca mencionar ferramentas de IA" e "nunca
-versionar configuração de IA" prevalecem sempre.
+versionar artefato local de IA" prevalecem sempre. O `AGENTS.md` ou
+`CLAUDE.md` oficial, versionado pelo próprio projeto, não é artefato
+local: precedência por assunto em `AGENTS.md`, *Arquivos oficiais de
+governança do projeto*.

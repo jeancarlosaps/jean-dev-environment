@@ -394,6 +394,8 @@ flowchart TB
 - Nenhum hook reescreve autor ou committer: eles só bloqueiam.
 - Cada hook encadeia o hook do próprio repositório (`.git/hooks/<nome>`) quando existir. Os demais hooks padrão em `git/hooks/` são links para `lib/passthrough.sh`, que só delega — hooks corporativos continuam funcionando.
 
+**Arquivo oficial do projeto não é artefato.** Um `AGENTS.md` ou `CLAUDE.md` versionado pelo próprio projeto como governança oficial fica fora da proibição, e as proteções do dev-env continuam valendo ([`ai/shared/AGENTS.md`](ai/shared/AGENTS.md), *Arquivos oficiais de governança do projeto*). O `pre-commit` ainda reconhece esses arquivos só pelo nome.
+
 **Repositório autorizado a versionar artefatos de IA** (como este): opt-in local, por repositório, nunca versionado.
 
 ```bash

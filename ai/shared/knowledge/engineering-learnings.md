@@ -2192,6 +2192,63 @@ tratava publicação do código como prontidão do PR.
 - `ai/shared/docs/pull-request-reviews.md`
 - `ai/shared/AGENTS.md` (Pull Requests; estado da execução)
 
+# Arquivo oficial de governança do projeto não é artefato local
+
+## Confidence
+
+🟠 **Hipótese forte**
+
+- Conflito identificado por leitura do bootstrap, do guard e de
+  repositórios que versionam `AGENTS.md`/`CLAUDE.md` oficiais. Ainda
+  não exercitado: a regra documental entra antes da mudança no guard.
+
+## Contexto
+
+O dev-env proibia versionar `AGENTS.md`, `CLAUDE.md`, `.claude/` e
+equivalentes, tratando o nome do arquivo como prova de artefato local.
+Há projetos que mantêm `AGENTS.md`/`CLAUDE.md` como governança oficial
+versionada.
+
+## Investigação
+
+| Observação | Evidência |
+|---|---|
+| A regra classificava pelo nome | `AGENTS.md`, *Artefatos de IA — nunca versionar* |
+| O guard bloqueia pelo nome, rastreado ou não | `git/hooks/lib/ai-guard.sh` (`git diff --cached` sem filtro por tipo de mudança) |
+| O ignore global do `init` esconde arquivo novo com esses nomes | `bootstrap/commands/init.sh` (`INIT_IGNORE_ENTRIES`) |
+| Um adapter global importaria "nunca versionar `AGENTS.md`" em todo repositório | `ai/shared/.claude/CLAUDE.md` importa o `AGENTS.md` do dev-env |
+
+## Causa raiz
+
+A política não separava a origem do arquivo (governança mantida pelo
+projeto × saída de ferramenta) e usava o nome como critério único.
+
+## Solução adotada
+
+- Política documental: arquivo oficial já versionado é fonte daquele
+  repositório; arquivo oficial novo só entra com autorização expressa
+  por caminho; gerado por ferramenta continua artefato local.
+- Precedência por assunto: o arquivo do projeto prevalece nas regras
+  próprias do repositório, sem desligar as proteções do dev-env.
+- O guard, o ignore global e a instalação dos links ficam para
+  evoluções separadas.
+
+## Lacunas
+
+- O `pre-commit` ainda não distingue oficial de local.
+- O `init` ainda grava o ignore global por padrão.
+
+## Lições aprendidas
+
+1. Nome de arquivo não define a origem dele.
+2. Precedência geral entre fontes abre brecha. Por assunto, não.
+3. Mudar a regra antes do mecanismo evita que a ferramenta passe a
+   impor um conflito que o texto ainda não resolveu.
+
+## Referências
+
+- `ai/shared/AGENTS.md` (*Arquivos oficiais de governança do projeto*)
+
 # Gate de publicação: metadados do PR conferidos antes e depois
 
 ## Confidence
